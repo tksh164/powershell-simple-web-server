@@ -20,7 +20,7 @@ try {
         $ctx = $listener.EndGetContext($pending)
 
         $data = [PSCustomObject] @{
-            timestamp             = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTimeOffset]::Now, 'Tokyo Standard Time').ToString('o')
+            timestamp             = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTimeOffset]::Now, 'Tokyo Standard Time').ToString('o')
             webServerComputerName = $env:ComputerName
             isLocal               = $ctx.Request.IsLocal
             httpMethod            = $ctx.Request.HttpMethod
